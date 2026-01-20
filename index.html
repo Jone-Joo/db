@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database MCQs Practice</title>
+    <h1 style="color: #a1e383;">ENG . LYLO </h1>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-database"></i> Database MCQs Practice</h1>
+            <p class="subtitle">Test your database knowledge with 50 curated questions</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">
+                <span id="currentQuestion">0</span> / <span id="totalQuestions">50</span> Questions
+            </div>
+            <div class="difficulty-stats">
+                <span class="difficulty-tag easy">🟢 Easy: <span id="easyCount">20</span></span>
+                <span class="difficulty-tag medium">🟡 Medium: <span id="mediumCount">20</span></span>
+                <span class="difficulty-tag hard">🔴 Hard: <span id="hardCount">10</span></span>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Start Screen -->
+            <section id="startScreen" class="screen active">
+                <div class="start-card">
+                    <div class="welcome-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h2>Welcome to Database MCQs Challenge!</h2>
+                    <div class="features-list">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>50 carefully curated questions</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-layer-group"></i>
+                            <span>3 difficulty levels (Easy, Medium, Hard)</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-brain"></i>
+                            <span>Detailed explanations for each answer</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-star"></i>
+                            <span>Performance tracking & final results</span>
+                        </div>
+                    </div>
+                    <div class="instructions">
+                        <h3><i class="fas fa-info-circle"></i> How it works:</h3>
+                        <p>1. Answer all questions one by one</p>
+                        <p>2. You'll see immediate feedback for each answer</p>
+                        <p>3. Get your final score and performance analysis at the end</p>
+                    </div>
+                    <button id="startBtn" class="btn start-btn">
+                        <i class="fas fa-play"></i> Start Quiz
+                    </button>
+                </div>
+            </section>
+
+            <!-- Quiz Screen -->
+            <section id="quizScreen" class="screen">
+                <div class="quiz-header">
+                    <div class="question-meta">
+                        <span class="difficulty-badge" id="difficultyBadge">Easy</span>
+                        <span class="question-number">Question <span id="questionNum">1</span></span>
+                    </div>
+                    <div class="timer" id="timer">
+                        <i class="fas fa-clock"></i> <span id="timeElapsed">00:00</span>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h2 id="questionText">What is a database?</h2>
+                    
+                    <div class="options-container" id="optionsContainer">
+                        <!-- Options will be inserted here -->
+                    </div>
+
+                    <div class="quiz-footer">
+                        <button id="nextBtn" class="btn next-btn" disabled>
+                            Next Question <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feedback Screen (shown after each question) -->
+            <section id="feedbackScreen" class="screen">
+                <div class="feedback-card">
+                    <div class="feedback-icon" id="feedbackIcon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2 id="feedbackTitle">Correct!</h2>
+                    <p class="feedback-text" id="feedbackText">
+                        Your answer is correct. Well done!
+                    </p>
+                    <div class="explanation-box">
+                        <h3><i class="fas fa-lightbulb"></i> Explanation:</h3>
+                        <p id="explanationText">A database is defined as a collection of related data stored together.</p>
+                    </div>
+                    <div class="stats-box">
+                        <div class="stat">
+                            <span class="stat-label">Correct Answers:</span>
+                            <span class="stat-value correct" id="correctCount">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Wrong Answers:</span>
+                            <span class="stat-value wrong" id="wrongCount">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Accuracy:</span>
+                            <span class="stat-value" id="accuracyRate">0%</span>
+                        </div>
+                    </div>
+                    <button id="continueBtn" class="btn continue-btn">
+                        Continue <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Screen -->
+            <section id="resultsScreen" class="screen">
+                <div class="results-card">
+                    <div class="results-header">
+                        <i class="fas fa-trophy"></i>
+                        <h2>Quiz Completed!</h2>
+                        <p class="completion-time">Time taken: <span id="totalTime">00:00</span></p>
+                    </div>
+
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <svg width="200" height="200">
+                                <circle cx="100" cy="100" r="90" stroke="#f3f3f3" stroke-width="15" fill="none"></circle>
+                                <circle id="scoreCircle" cx="100" cy="100" r="90" stroke="#4CAF50" stroke-width="15" 
+                                        fill="none" stroke-dasharray="565.48" stroke-dashoffset="0"></circle>
+                            </svg>
+                            <div class="score-text">
+                                <span id="finalScore">0</span><small>/50</small>
+                                <div class="score-percentage" id="scorePercentage">0%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detailed-stats">
+                        <h3><i class="fas fa-chart-bar"></i> Performance Breakdown</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon easy">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h4>Easy Questions</h4>
+                                    <p class="stat-score" id="easyScore">0/20</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon medium">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h4>Medium Questions</h4>
+                                    <p class="stat-score" id="mediumScore">0/20</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon hard">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h4>Hard Questions</h4>
+                                    <p class="stat-score" id="hardScore">0/10</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="answers-review">
+                        <h3><i class="fas fa-list-check"></i> Review Answers</h3>
+                        <div class="answers-list" id="answersList">
+                            <!-- Answers will be inserted here -->
+                        </div>
+                    </div>
+
+                    <div class="results-actions">
+                        <button id="restartBtn" class="btn restart-btn">
+                            <i class="fas fa-redo"></i> Restart Quiz
+                        </button>
+                        <button id="shareBtn" class="btn share-btn">
+                            <i class="fas fa-share-alt"></i> Share Results
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Database MCQs Practice Tool | Made with <i class="fas fa-heart"></i> for database learners</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
